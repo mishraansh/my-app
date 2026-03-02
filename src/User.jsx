@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import UserDetails from "./UserDetails";
 
 function Users() {
   const [users, setUsers] = useState([]);
@@ -11,14 +12,10 @@ function Users() {
 
   return (
     <div>
-      <h2>Users List</h2>
+      <h2>Users Page</h2>
 
-      {users.map(user => (
-        <div key={user.id}>
-          <h3>{user.name}</h3>
-          <p>{user.email}</p>
-        </div>
-      ))}
+      {/* 👇 users pass kiya */}
+      <UserDetails users={users} />
     </div>
   );
 }

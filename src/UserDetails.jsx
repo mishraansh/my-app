@@ -1,12 +1,14 @@
-function UserDetails({ id, name, email, phone }) {
+function UserList({ users }) {
   return (
     <div>
-      <h3>User ID: {id}</h3>
-      <h3>Name: {name}</h3>
-      <h3>Email: {email}</h3>
-      <h3>Phone: {phone}</h3>
+      {users.map(user => (
+        <div key={user.id}>
+          <h3>{user.name}</h3>
+          <p>{user.email}</p>
+        </div>
+      ))}
     </div>
   );
 }
 
-export default UserDetails;
+export default UserList;
