@@ -1,23 +1,26 @@
-import { useEffect, useState } from "react";
 import UserDetails from "./UserDetails";
 
-function Users() {
-  const [users, setUsers] = useState([]);
+function User() {
+  const { data, loading, error } = UserDetails(
+    "https://jsonplaceholder.typicode.com/users",
+  );
 
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then(res => res.json())
-      .then(data => setUsers(data));
-  }, []);
+  if (loading) return <h2>Loading...</h2>;
+  if (error) return <h2>Error: {error}</h2>;
 
   return (
     <div>
-      <h2>Users Page</h2>
-
-      {/* 👇 users pass kiya */}
-      <UserDetails users={users} />
+      <h1>User List</h1>
+      {data.map((user) => (
+        <div key={user.id}>
+          <p>{user.name}</p>
+          <p>{user.email}</p>
+        </div>
+      ))}
     </div>
   );
 }
 
-export default Users;
+export default User;
+
+// phele app.jsx call kerega user.jsx ko phir   userdetails(url) jo call kiyua gaya hai phir wo chalega phir wahan sai teeno parmeter mai data  ayaga phir map ki madad sai wo data collect karengai

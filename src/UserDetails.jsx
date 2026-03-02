@@ -1,14 +1,29 @@
-function UserList({ users }) {
-  return (
-    <div>
-      {users.map(user => (
-        <div key={user.id}>
-          <h3>{user.name}</h3>
-          <p>{user.email}</p>
-        </div>
-      ))}
-    </div>
-  );
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+function UserDetails(url) {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(url);
+        setData(response.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [url]);
+
+  return { data, loading, error };
 }
 
-export default UserList;
+// userdetails  mai url user.jsx mai jo userdetail call kiya usmai url pass kiya gaya tha usimasai aa raha hai
+// sara kam karnai kai baad return ho jayega  phir call kai baad sai user.jsx ka coad chalega
+export default UserDetails;
