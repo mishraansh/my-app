@@ -48,6 +48,7 @@ function User() {
         <div key={index}>
           <p>Name: {user.name}</p>
           <p>Email: {user.email}</p>
+          <h1>iloveyou</h1>
           <hr />
         </div>
       ))}
@@ -101,3 +102,7 @@ export default User;
 // Matlab:
 // Purana data delete nahi hoga ❌
 // Naya data list me add hoga ✅
+
+// 4️⃣ setName("") & setEmail("")
+
+// Submit ke baad input box empty kar deta hai.
