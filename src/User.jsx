@@ -3,29 +3,25 @@ import React, { useState } from "react";
 function User() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [responseData, setResponseData] = useState(null);
+  const [users, setUsers] = useState([]); // array state
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    try {
-      const response = await fetch("http://localhost:5000/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name, email }),
-      });
+    const newUser = {
+      name: name,
+      email: email,
+    };
 
-      const data = await response.json();   // 👈 yaha data milta hai
-      setResponseData(data);               // state me store
-    } catch (error) {
-      console.error("Error:", error);
-    }
+    // 👇 Purane users + naya user add
+    setUsers([...users, newUser]);
+
+    setName("");
+    setEmail("");
   };
 
   return (
-    <div>
+    <div style={{ textAlign: "center", marginTop: "40px" }}>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -34,6 +30,7 @@ function User() {
           onChange={(e) => setName(e.target.value)}
         />
         <br /><br />
+
         <input
           type="email"
           placeholder="Enter email"
@@ -41,43 +38,66 @@ function User() {
           onChange={(e) => setEmail(e.target.value)}
         />
         <br /><br />
+
         <button type="submit">Submit</button>
       </form>
 
-      {/* 👇 Server se aaya data show kar rahe hain */}
-      {responseData && (
-        <div>
-          <h3>Server Response:</h3>
-          <p>Name: {responseData.name}</p>
-          <p>Email: {responseData.email}</p>
+      <h3>Submitted Data:</h3>
+
+      {users.map((user, index) => (
+        <div key={index}>
+          <p>Name: {user.name}</p>
+          <p>Email: {user.email}</p>
+          <hr />
         </div>
-      )}
+      ))}
     </div>
   );
 }
 
 export default User;
 
-//       const response = await fetch("http://localhost:5000/users", {  yeh url hamrai backend ka hai  jab hum frontend form per apna data dalengai toh  wo esh url per jayaga aur save ho go lakin usasai phele hum backend bana padega
-// import express from "express";
-// import cors from "cors";
+// pheleai wale branch eight --
 
-// const app = express();
+// User form fill karta hai →
+// Submit karta hai →
+// React backend ko data bhejta hai →Server jo data bhejega wo data me aayega
+// Backend response bhejta hai →
+// React state update karta hai →
+// UI update ho jata hai.
+// const data = await response.json(); data print karnai kai liya dobara response variable jismai ek url ko call kiya ja raha ab ussai data niklanai kai liya  phele bheja ja raha the lakin esh liya ja raha hai uskai baad  responseData use satat mai rakh liya jayega
 
-// app.use(cors());
-// app.use(express.json()); // 👈 important
+// nine branch  kai liya comment
+// 🔹 Line by Line Explanation
+// 1️⃣ e.preventDefault();
 
-// app.post("/users", (req, res) => {
-//   const { name, email } = req.body;
+// Form submit hone par page reload hota hai.
+// Ye line reload ko stop karti hai ✅
 
-//   console.log("Received:", name, email);
+// 2️⃣ const newUser = { name, email };
 
-//   res.json({
-//     name,
-//     email,
-//   });
-// });
+// Ek object bana rahe ho jisme:
 
-// app.listen(5000, () => {
-//   console.log("Server running on http://localhost:5000");
-// });
+// name → jo user ne input kiya
+
+// email → jo user ne input kiya
+
+// Example:
+
+// {
+//   name: "Ansh",
+//   email: "ansh@gmail.com"
+// }
+// 3️⃣ setUsers([...users, newUser]);
+
+// Ye sabse important line hai 🔥
+
+// users = purane users ka array
+
+// ...users = purane sab users copy karo
+
+// newUser = naya user add karo
+
+// Matlab:
+// Purana data delete nahi hoga ❌
+// Naya data list me add hoga ✅
