@@ -1,26 +1,83 @@
-import UserDetails from "./UserDetails";
+import React, { useState } from "react";
 
 function User() {
-  const { data, loading, error } = UserDetails(
-    "https://jsonplaceholder.typicode.com/users",
-  );
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [responseData, setResponseData] = useState(null);
 
-  if (loading) return <h2>Loading...</h2>;
-  if (error) return <h2>Error: {error}</h2>;
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:5000/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email }),
+      });
+
+      const data = await response.json();   // 👈 yaha data milta hai
+      setResponseData(data);               // state me store
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
 
   return (
     <div>
-      <h1>User List</h1>
-      {data.map((user) => (
-        <div key={user.id}>
-          <p>{user.name}</p>
-          <p>{user.email}</p>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Enter name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <br /><br />
+        <input
+          type="email"
+          placeholder="Enter email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <br /><br />
+        <button type="submit">Submit</button>
+      </form>
+
+      {/* 👇 Server se aaya data show kar rahe hain */}
+      {responseData && (
+        <div>
+          <h3>Server Response:</h3>
+          <p>Name: {responseData.name}</p>
+          <p>Email: {responseData.email}</p>
         </div>
-      ))}
+      )}
     </div>
   );
 }
 
 export default User;
 
-// phele app.jsx call kerega user.jsx ko phir   userdetails(url) jo call kiyua gaya hai phir wo chalega phir wahan sai teeno parmeter mai data  ayaga phir map ki madad sai wo data collect karengai
+//       const response = await fetch("http://localhost:5000/users", {  yeh url hamrai backend ka hai  jab hum frontend form per apna data dalengai toh  wo esh url per jayaga aur save ho go lakin usasai phele hum backend bana padega
+// import express from "express";
+// import cors from "cors";
+
+// const app = express();
+
+// app.use(cors());
+// app.use(express.json()); // 👈 important
+
+// app.post("/users", (req, res) => {
+//   const { name, email } = req.body;
+
+//   console.log("Received:", name, email);
+
+//   res.json({
+//     name,
+//     email,
+//   });
+// });
+
+// app.listen(5000, () => {
+//   console.log("Server running on http://localhost:5000");
+// });
